@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Funcional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button>C</button>
+            <button>/</button>
+            <button>*</button>
+            <button>-</button>
+            
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>+</button>
+            
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button class="equals">=</button>
+            
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>0</button>
+            
+            <button>.</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        const buttons = document.querySelectorAll('button');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const value = button.textContent;
+                
+                if (value === '=') {
+                    calculate();
+                } else if (value === 'C') {
+                    clearDisplay();
+                } else {
+                    appendToDisplay(value);
+                }
+            });
+        });
+        
+        function appendToDisplay(value) {
+            display.value += value;
+        }
+        
+        function clearDisplay() {
+            display.value = '';
+        }
+        
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            } catch (error) {
+                display.value = 'Erro';
+                setTimeout(() => {
+                    clearDisplay();
+                }, 1000);
+            }
+        }
+        document.addEventListener('keydown', function(event) {
+            if (/[0-9+\-*/.=]/.test(event.key)) {
+                if (event.key === '=' || event.key === 'Enter') {
+                    calculate();
+                } else {
+                    appendToDisplay(event.key);
+                }
+            } else if (event.key === 'Escape' || event.key === 'c') {
+                clearDisplay();
+            } else if (event.key === 'Backspace') {
+                display.value = display.value.slice(0, -1);
+            }
+        });
+        
+        console.log('✅ Calculadora carregada com sucesso!');
+    </script>
+</body>
+</html>
